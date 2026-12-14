@@ -55,6 +55,11 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:16px}
 .chip input:checked+label{border-color:var(--folha);background:var(--menta);box-shadow:inset 0 0 0 1px var(--folha)}
 .chip input:focus-visible+label{outline:3px solid var(--azul);outline-offset:2px}
 .chip svg{width:30px;height:30px}
+.sub-energia{border:1.5px solid var(--folha);background:var(--menta);border-radius:12px;padding:12px;margin:10px 0 0;display:grid;gap:8px}
+.sub-energia legend{font-weight:700;font-size:15px;padding:0 4px}
+.sub-energia .op{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--linha);border-radius:10px;padding:10px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.sub-energia .op input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--folha)}
+.sub-energia .op small{display:block;color:var(--suave);font-size:13px;margin-top:2px}
 .botoes{display:flex;gap:10px;flex-wrap:wrap}
 .btn{appearance:none;border:0;border-radius:12px;padding:13px 16px;font:600 16px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
@@ -153,7 +158,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <span id="nome-org">Sindicato Rural de Jataí</span>
   </div>
   <h1>Viu um problema na rede elétrica da zona rural? Nos informe aqui.</h1>
-  <p>Poste com risco de queda, fio baixo, mato na rede ou queda frequente de energia. Sua informação ajuda a acionar a concessionária e evitar acidentes e queimadas.</p>
+  <p>Poste, cruzeta ou isolador danificado, fio baixo, mato na rede, energia caindo ou fraca. Sua informação ajuda a acionar a concessionária e evitar acidentes e queimadas.</p>
   <p class="aviso-topo"><b>Importante:</b> este canal não substitui o chamado na concessionária de energia. Registre também o problema pelos canais oficiais dela. O Sindicato Rural usa estas informações para ajudar a cobrar a solução.</p>
 </header>
 
@@ -178,7 +183,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
       <div class="chips" role="radiogroup" aria-label="Tipo de problema">
         <div class="chip"><input type="radio" name="tipo" id="tp1" value="poste_risco_queda"><label for="tp1">
           <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M17 4 12 27" stroke="#14532d" stroke-width="2.6" stroke-linecap="round"/><path d="M10 9h12" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/><path d="M4 27h22" stroke="#1f4e9c" stroke-width="2.6" stroke-linecap="round"/></svg>
-          Poste com risco de queda<small>inclinado, trincado, base solta</small></label></div>
+          Poste ou estrutura danificada<small>torto, trincado, cruzeta ou isolador quebrado</small></label></div>
         <div class="chip"><input type="radio" name="tipo" id="tp2" value="rede_baixa"><label for="tp2">
           <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 4v23M25 4v23" stroke="#14532d" stroke-width="2.6" stroke-linecap="round"/><path d="M5 8Q15 26 25 8" fill="none" stroke="#1f4e9c" stroke-width="2.4"/></svg>
           Fio / rede baixa<small>fio perto do chão ou de máquinas</small></label></div>
@@ -187,17 +192,23 @@ body{padding-bottom:env(safe-area-inset-bottom)}
           Mato na faixa da rede<small>árvores ou mato encostando</small></label></div>
         <div class="chip"><input type="radio" name="tipo" id="tp5" value="queda_energia"><label for="tp5">
           <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M16 3 8 16h6l-2 11 9-14h-6z" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 6a10 10 0 0 1 2 6M5 18a10 10 0 0 0 2 5" stroke="#1f4e9c" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-          Queda recorrente de energia<small>falta de luz que se repete</small></label></div>
+          Energia caindo ou fraca<small>cai com frequência ou chega fraca</small></label></div>
         <div class="chip largo"><input type="radio" name="tipo" id="tp4" value="outro"><label for="tp4">
           <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#14532d" stroke-width="2.4"/><path d="M15 9v8" stroke="#1f4e9c" stroke-width="2.8" stroke-linecap="round"/><circle cx="15" cy="21.5" r="1.7" fill="#1f4e9c"/></svg>
           Outro problema<small>descreva no final</small></label></div>
       </div>
+      <fieldset class="sub-energia" id="sub-energia" hidden>
+        <legend>O que acontece com a energia? <span class="obrig" aria-hidden="true">*</span></legend>
+        <label class="op"><input type="radio" name="energia" value="queda_energia"> <span><b>Cai / desliga com frequência</b><small>falta de luz que se repete</small></span></label>
+        <label class="op"><input type="radio" name="energia" value="tensao_baixa"> <span><b>Chega fraca (tensão baixa)</b><small>motor não parte, luz fraca, aparelho desarmando</small></span></label>
+        <p class="msg-erro" id="e-energia" hidden>Diga se a energia cai ou se chega fraca.</p>
+      </fieldset>
       <p class="msg-erro" id="e-tipo" hidden>Escolha o tipo de problema.</p>
     </section>
 
     <section class="etapa" aria-labelledby="t2">
       <h2 id="t2"><span class="num">2</span>Foto do local <span class="obrig" aria-hidden="true" data-obr-foto>*</span><small class="opc" data-opc-foto hidden>(opcional)</small></h2>
-      <p class="dica">Fotografe o problema de forma que dê para ver bem (o poste inteiro, o fio ou o mato na rede). Até 3 fotos. Data, hora e localização são gravadas na foto automaticamente no envio.</p>
+      <p class="dica">Fotografe o problema de forma que dê para ver bem (o poste inteiro, a cruzeta ou o isolador, o fio ou o mato na rede). Até 3 fotos. Data, hora e localização são gravadas na foto automaticamente no envio.</p>
       <div class="botoes">
         <button type="button" class="btn btn-pri" id="b-camera">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -632,13 +643,15 @@ function fotoOpcional() { return ["outro", "queda_energia"].indexOf(tipoAtual())
 function localOpcional() { return ehOutro(); }
 document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener("change", () => {
   const o = ehOutro(), q = tipoAtual() === "queda_energia", fo = fotoOpcional(), lo = localOpcional();
+  $("sub-energia").hidden = !q;
+  if (!q) { document.querySelectorAll('input[name="energia"]').forEach(x => x.checked = false); $("e-energia").hidden = true; }
   document.querySelectorAll("[data-obr-foto]").forEach(el => el.hidden = fo);
   document.querySelectorAll("[data-opc-foto]").forEach(el => el.hidden = !fo);
   document.querySelectorAll("[data-obr-local]").forEach(el => el.hidden = lo);
   document.querySelectorAll("[data-opc-local]").forEach(el => el.hidden = !lo);
   $("lbl-obs").innerHTML = o ? 'Descreva a situação <span class="obrig">*</span>' : "Observação (opcional)";
   $("in-obs").placeholder = o ? "Conte o que está acontecendo e onde fica (fazenda, estrada, referência)."
-    : q ? "Ex.: falta energia quase toda semana, principalmente com chuva; já ficamos 2 dias sem luz."
+    : q ? "Ex.: falta energia quase toda semana com chuva / o motor da bomba não parte no fim da tarde."
     : "Ex.: poste ao lado da porteira, fio passando sobre o curral";
   if (fo) $("e-foto").hidden = true;
   if (lo) $("e-local").hidden = true;
@@ -688,6 +701,9 @@ function validar() {
   const tipo = document.querySelector('input[name="tipo"]:checked');
   $("e-tipo").hidden = !!tipo; ok = ok && !!tipo;
   const outro = tipo && tipo.value === "outro";
+  const energia = document.querySelector('input[name="energia"]:checked');
+  const energiaOk = !tipo || tipo.value !== "queda_energia" || !!energia;
+  $("e-energia").hidden = energiaOk; ok = ok && energiaOk;
   const fotoOk = estado.fotos.length > 0 || fotoOpcional(), localOk = !!estado.local || localOpcional();
   $("e-foto").hidden = fotoOk; ok = ok && fotoOk;
   $("e-local").hidden = localOk; ok = ok && localOk;
@@ -697,7 +713,7 @@ function validar() {
   regras.forEach(([id, v]) => { $(id).classList.toggle("invalido", !v); ok = ok && v; });
   $("e-lgpd").hidden = $("in-lgpd").checked; ok = ok && $("in-lgpd").checked;
   if (!ok) { const p = document.querySelector('.msg-erro:not([hidden]), .invalido'); if (p) p.scrollIntoView({ behavior: "smooth", block: "center" }); }
-  return ok ? tipo.value : null;
+  return ok ? (tipo.value === "queda_energia" ? energia.value : tipo.value) : null;
 }
 
 function paraBase64(blob) {
@@ -757,7 +773,7 @@ $("b-novo").onclick = () => {
   ["s-sim", "s-nao"].forEach(id => $(id).setAttribute("aria-pressed", "false"));
   $("bloco-gps").hidden = true; $("bloco-manual").hidden = true; $("bloco-manual").style.display = "none";
   ignorarFoto = false; $("local-foto").hidden = true; $("pergunta-local").hidden = false; atualizarProgresso();
-  $("prev-carimbo").hidden = true;
+  $("prev-carimbo").hidden = true; $("sub-energia").hidden = true;
   $("mapa-box").hidden = true;
   $("sucesso").hidden = true; $("sucesso").dataset.ativo = "0"; $("form").hidden = false;
   document.querySelector(".progresso").hidden = false; window.scrollTo({ top: 0 });
@@ -779,7 +795,7 @@ $("aba-novo").onclick = () => mostrarAba("novo");
 $("aba-acomp").onclick = () => mostrarAba("acomp");
 
 /* ---------- Meus chamados (guardados só neste aparelho) ---------- */
-const TIPO_NOME = { poste_risco_queda: "Poste com risco de queda", rede_baixa: "Fio / rede baixa", mato_faixa: "Mato na faixa da rede", queda_energia: "Queda recorrente de energia", outro: "Outro" };
+const TIPO_NOME = { poste_risco_queda: "Poste ou estrutura danificada", rede_baixa: "Fio / rede baixa", mato_faixa: "Mato na faixa da rede", queda_energia: "Queda recorrente de energia", tensao_baixa: "Tensão baixa (energia fraca)", outro: "Outro" };
 const CHAVE = "rede-rural-jatai:meus";
 function lerMeus() { try { return JSON.parse(localStorage.getItem(CHAVE) || "[]"); } catch (_) { return []; } }
 function salvarMeu(c) { try { const l = lerMeus().filter(x => x.protocolo !== c.protocolo); l.unshift(c); localStorage.setItem(CHAVE, JSON.stringify(l.slice(0, 50))); } catch (_) {} }
